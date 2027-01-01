@@ -12,6 +12,7 @@ const PORT = process.env.PORT || 4000
 
 app.use(express.json())
 
+
 app.get("/api/health", (req, res) => {
  sucRes(200 , true , "health is good", res)
 });
@@ -23,6 +24,13 @@ app.use("/api/product" , productRoutes)
 const startServer = async () => {
   try {
     await connectDB();
+
+    try {
+      await client.connect();
+      console.log("Redis connected")
+    } catch (err) {
+      console.error("Redis connection failed:", err.message);
+    }
     app.listen(PORT, () => {
       console.log(`Server is running on port ${PORT}`);
     });
